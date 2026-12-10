@@ -1,0 +1,574 @@
+﻿<?xml version='1.0' encoding='UTF-8'?>
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx" Version="3.0">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Хранилище user61_dbModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Klienty_kp">
+          <Key>
+            <PropertyRef Name="id_klienta" />
+          </Key>
+          <Property Name="id_klienta" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FIO" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Telefon" Type="nvarchar" MaxLength="25" Nullable="false" />
+          <Property Name="Adres" Type="nvarchar" MaxLength="250" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Kurery_kp">
+          <Key>
+            <PropertyRef Name="id_kurera" />
+          </Key>
+          <Property Name="id_kurera" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FIO" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Telefon" Type="nvarchar" MaxLength="25" Nullable="false" />
+          <Property Name="Transport" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="id_zony" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Polzovateli_kp">
+          <Key>
+            <PropertyRef Name="id_polzovatelya" />
+          </Key>
+          <Property Name="id_polzovatelya" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="KheshParolya" Type="nvarchar" MaxLength="256" Nullable="false" />
+          <Property Name="id_roli" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Roli_kp">
+          <Key>
+            <PropertyRef Name="id_roli" />
+          </Key>
+          <Property Name="id_roli" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NazvanieRoli" Type="nvarchar" MaxLength="30" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Statusy_kp">
+          <Key>
+            <PropertyRef Name="id_statusa" />
+          </Key>
+          <Property Name="id_statusa" Type="int" Nullable="false" />
+          <Property Name="NazvanieStatusa" Type="nvarchar" MaxLength="60" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Tarify_kp">
+          <Key>
+            <PropertyRef Name="id_tarifa" />
+          </Key>
+          <Property Name="id_tarifa" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_zony" Type="int" Nullable="false" />
+          <Property Name="VesOt" Type="decimal" Precision="8" Scale="3" Nullable="false" />
+          <Property Name="VesDo" Type="decimal" Precision="8" Scale="3" Nullable="false" />
+          <Property Name="Stoimost" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Aktiven" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Zakazy_kp">
+          <Key>
+            <PropertyRef Name="id_zakaza" />
+          </Key>
+          <Property Name="id_zakaza" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_klienta" Type="int" Nullable="false" />
+          <Property Name="id_kurera" Type="int" />
+          <Property Name="id_tarifa" Type="int" Nullable="false" />
+          <Property Name="id_statusa" Type="int" Nullable="false" />
+          <Property Name="id_polzovatelya" Type="int" />
+          <Property Name="AdresOtpravitelya" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="AdresPoluchatelya" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="Ves" Type="decimal" Precision="8" Scale="3" Nullable="false" />
+          <Property Name="DataSozdaniya" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="DataVypolneniya" Type="datetime2" Precision="0" />
+          <Property Name="ItogovayaStoimost" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="PlanDostavkiDo" Type="datetime2" Precision="0" />
+        </EntityType>
+        <EntityType Name="Zony_kp">
+          <Key>
+            <PropertyRef Name="id_zony" />
+          </Key>
+          <Property Name="id_zony" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NazvanieZony" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="SrokDostavkiMinut" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Kurery_kp_Zony">
+          <End Role="Zony_kp" Type="Self.Zony_kp" Multiplicity="1" />
+          <End Role="Kurery_kp" Type="Self.Kurery_kp" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Zony_kp">
+              <PropertyRef Name="id_zony" />
+            </Principal>
+            <Dependent Role="Kurery_kp">
+              <PropertyRef Name="id_zony" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Polzovateli_kp_Roli">
+          <End Role="Roli_kp" Type="Self.Roli_kp" Multiplicity="1" />
+          <End Role="Polzovateli_kp" Type="Self.Polzovateli_kp" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roli_kp">
+              <PropertyRef Name="id_roli" />
+            </Principal>
+            <Dependent Role="Polzovateli_kp">
+              <PropertyRef Name="id_roli" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tarify_kp_Zony">
+          <End Role="Zony_kp" Type="Self.Zony_kp" Multiplicity="1" />
+          <End Role="Tarify_kp" Type="Self.Tarify_kp" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Zony_kp">
+              <PropertyRef Name="id_zony" />
+            </Principal>
+            <Dependent Role="Tarify_kp">
+              <PropertyRef Name="id_zony" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazy_kp_Klienty">
+          <End Role="Klienty_kp" Type="Self.Klienty_kp" Multiplicity="1" />
+          <End Role="Zakazy_kp" Type="Self.Zakazy_kp" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Klienty_kp">
+              <PropertyRef Name="id_klienta" />
+            </Principal>
+            <Dependent Role="Zakazy_kp">
+              <PropertyRef Name="id_klienta" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazy_kp_Kurery">
+          <End Role="Kurery_kp" Type="Self.Kurery_kp" Multiplicity="0..1" />
+          <End Role="Zakazy_kp" Type="Self.Zakazy_kp" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kurery_kp">
+              <PropertyRef Name="id_kurera" />
+            </Principal>
+            <Dependent Role="Zakazy_kp">
+              <PropertyRef Name="id_kurera" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazy_kp_Polzovateli">
+          <End Role="Polzovateli_kp" Type="Self.Polzovateli_kp" Multiplicity="0..1" />
+          <End Role="Zakazy_kp" Type="Self.Zakazy_kp" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Polzovateli_kp">
+              <PropertyRef Name="id_polzovatelya" />
+            </Principal>
+            <Dependent Role="Zakazy_kp">
+              <PropertyRef Name="id_polzovatelya" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazy_kp_Statusy">
+          <End Role="Statusy_kp" Type="Self.Statusy_kp" Multiplicity="1" />
+          <End Role="Zakazy_kp" Type="Self.Zakazy_kp" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Statusy_kp">
+              <PropertyRef Name="id_statusa" />
+            </Principal>
+            <Dependent Role="Zakazy_kp">
+              <PropertyRef Name="id_statusa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazy_kp_Tarify">
+          <End Role="Tarify_kp" Type="Self.Tarify_kp" Multiplicity="1" />
+          <End Role="Zakazy_kp" Type="Self.Zakazy_kp" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tarify_kp">
+              <PropertyRef Name="id_tarifa" />
+            </Principal>
+            <Dependent Role="Zakazy_kp">
+              <PropertyRef Name="id_tarifa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище user61_dbModelContainer">
+          <EntitySet Name="Klienty_kp" EntityType="Self.Klienty_kp" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Kurery_kp" EntityType="Self.Kurery_kp" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Polzovateli_kp" EntityType="Self.Polzovateli_kp" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Roli_kp" EntityType="Self.Roli_kp" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Statusy_kp" EntityType="Self.Statusy_kp" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tarify_kp" EntityType="Self.Tarify_kp" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Zakazy_kp" EntityType="Self.Zakazy_kp" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Zony_kp" EntityType="Self.Zony_kp" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Kurery_kp_Zony" Association="Self.FK_Kurery_kp_Zony">
+            <End Role="Zony_kp" EntitySet="Zony_kp" />
+            <End Role="Kurery_kp" EntitySet="Kurery_kp" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Polzovateli_kp_Roli" Association="Self.FK_Polzovateli_kp_Roli">
+            <End Role="Roli_kp" EntitySet="Roli_kp" />
+            <End Role="Polzovateli_kp" EntitySet="Polzovateli_kp" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tarify_kp_Zony" Association="Self.FK_Tarify_kp_Zony">
+            <End Role="Zony_kp" EntitySet="Zony_kp" />
+            <End Role="Tarify_kp" EntitySet="Tarify_kp" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazy_kp_Klienty" Association="Self.FK_Zakazy_kp_Klienty">
+            <End Role="Klienty_kp" EntitySet="Klienty_kp" />
+            <End Role="Zakazy_kp" EntitySet="Zakazy_kp" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazy_kp_Kurery" Association="Self.FK_Zakazy_kp_Kurery">
+            <End Role="Kurery_kp" EntitySet="Kurery_kp" />
+            <End Role="Zakazy_kp" EntitySet="Zakazy_kp" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazy_kp_Polzovateli" Association="Self.FK_Zakazy_kp_Polzovateli">
+            <End Role="Polzovateli_kp" EntitySet="Polzovateli_kp" />
+            <End Role="Zakazy_kp" EntitySet="Zakazy_kp" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazy_kp_Statusy" Association="Self.FK_Zakazy_kp_Statusy">
+            <End Role="Statusy_kp" EntitySet="Statusy_kp" />
+            <End Role="Zakazy_kp" EntitySet="Zakazy_kp" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazy_kp_Tarify" Association="Self.FK_Zakazy_kp_Tarify">
+            <End Role="Tarify_kp" EntitySet="Tarify_kp" />
+            <End Role="Zakazy_kp" EntitySet="Zakazy_kp" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm" Namespace="user61_dbModel" Alias="Self" annotation:UseStrongSpatialTypes="false">
+        <EntityType Name="Klienty_kp">
+          <Key>
+            <PropertyRef Name="id_klienta"/>
+          </Key>
+          <Property Name="id_klienta" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+          <Property Name="FIO" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" ConcurrencyMode="Fixed"/>
+          <Property Name="Telefon" Type="String" MaxLength="25" FixedLength="false" Unicode="true" Nullable="false" ConcurrencyMode="Fixed"/>
+          <Property Name="Adres" Type="String" MaxLength="250" FixedLength="false" Unicode="true" Nullable="false" ConcurrencyMode="Fixed"/>
+          <NavigationProperty Name="Zakazy_kp" Relationship="Self.FK_Zakazy_kp_Klienty" FromRole="Klienty_kp" ToRole="Zakazy_kp"/>
+        </EntityType>
+        <EntityType Name="Kurery_kp">
+          <Key>
+            <PropertyRef Name="id_kurera"/>
+          </Key>
+          <Property Name="id_kurera" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+          <Property Name="FIO" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" ConcurrencyMode="Fixed"/>
+          <Property Name="Telefon" Type="String" MaxLength="25" FixedLength="false" Unicode="true" Nullable="false" ConcurrencyMode="Fixed"/>
+          <Property Name="Transport" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" ConcurrencyMode="Fixed"/>
+          <Property Name="id_zony" Type="Int32" Nullable="false" ConcurrencyMode="Fixed"/>
+          <NavigationProperty Name="Zony_kp" Relationship="Self.FK_Kurery_kp_Zony" FromRole="Kurery_kp" ToRole="Zony_kp"/>
+          <NavigationProperty Name="Zakazy_kp" Relationship="Self.FK_Zakazy_kp_Kurery" FromRole="Kurery_kp" ToRole="Zakazy_kp"/>
+        </EntityType>
+        <EntityType Name="Polzovateli_kp">
+          <Key>
+            <PropertyRef Name="id_polzovatelya"/>
+          </Key>
+          <Property Name="id_polzovatelya" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+          <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" ConcurrencyMode="Fixed"/>
+          <Property Name="KheshParolya" Type="String" MaxLength="256" FixedLength="false" Unicode="true" Nullable="false" ConcurrencyMode="Fixed"/>
+          <Property Name="id_roli" Type="Int32" Nullable="false" ConcurrencyMode="Fixed"/>
+          <NavigationProperty Name="Roli_kp" Relationship="Self.FK_Polzovateli_kp_Roli" FromRole="Polzovateli_kp" ToRole="Roli_kp"/>
+          <NavigationProperty Name="Zakazy_kp" Relationship="Self.FK_Zakazy_kp_Polzovateli" FromRole="Polzovateli_kp" ToRole="Zakazy_kp"/>
+        </EntityType>
+        <EntityType Name="Roli_kp">
+          <Key>
+            <PropertyRef Name="id_roli"/>
+          </Key>
+          <Property Name="id_roli" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+          <Property Name="NazvanieRoli" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false"/>
+          <NavigationProperty Name="Polzovateli_kp" Relationship="Self.FK_Polzovateli_kp_Roli" FromRole="Roli_kp" ToRole="Polzovateli_kp"/>
+        </EntityType>
+        <EntityType Name="Statusy_kp">
+          <Key>
+            <PropertyRef Name="id_statusa"/>
+          </Key>
+          <Property Name="id_statusa" Type="Int32" Nullable="false"/>
+          <Property Name="NazvanieStatusa" Type="String" MaxLength="60" FixedLength="false" Unicode="true" Nullable="false"/>
+          <NavigationProperty Name="Zakazy_kp" Relationship="Self.FK_Zakazy_kp_Statusy" FromRole="Statusy_kp" ToRole="Zakazy_kp"/>
+        </EntityType>
+        <EntityType Name="Tarify_kp">
+          <Key>
+            <PropertyRef Name="id_tarifa"/>
+          </Key>
+          <Property Name="id_tarifa" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+          <Property Name="id_zony" Type="Int32" Nullable="false" ConcurrencyMode="Fixed"/>
+          <Property Name="VesOt" Type="Decimal" Precision="8" Scale="3" Nullable="false" ConcurrencyMode="Fixed"/>
+          <Property Name="VesDo" Type="Decimal" Precision="8" Scale="3" Nullable="false" ConcurrencyMode="Fixed"/>
+          <Property Name="Stoimost" Type="Decimal" Precision="10" Scale="2" Nullable="false" ConcurrencyMode="Fixed"/>
+          <Property Name="Aktiven" Type="Boolean" Nullable="false" ConcurrencyMode="Fixed"/>
+          <NavigationProperty Name="Zony_kp" Relationship="Self.FK_Tarify_kp_Zony" FromRole="Tarify_kp" ToRole="Zony_kp"/>
+          <NavigationProperty Name="Zakazy_kp" Relationship="Self.FK_Zakazy_kp_Tarify" FromRole="Tarify_kp" ToRole="Zakazy_kp"/>
+        </EntityType>
+        <EntityType Name="Zakazy_kp">
+          <Key>
+            <PropertyRef Name="id_zakaza"/>
+          </Key>
+          <Property Name="id_zakaza" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+          <Property Name="id_klienta" Type="Int32" Nullable="false" ConcurrencyMode="Fixed"/>
+          <Property Name="id_kurera" Type="Int32" ConcurrencyMode="Fixed"/>
+          <Property Name="id_tarifa" Type="Int32" Nullable="false" ConcurrencyMode="Fixed"/>
+          <Property Name="id_statusa" Type="Int32" Nullable="false" ConcurrencyMode="Fixed"/>
+          <Property Name="id_polzovatelya" Type="Int32" ConcurrencyMode="Fixed"/>
+          <Property Name="AdresOtpravitelya" Type="String" MaxLength="250" FixedLength="false" Unicode="true" Nullable="false" ConcurrencyMode="Fixed"/>
+          <Property Name="AdresPoluchatelya" Type="String" MaxLength="250" FixedLength="false" Unicode="true" Nullable="false" ConcurrencyMode="Fixed"/>
+          <Property Name="Ves" Type="Decimal" Precision="8" Scale="3" Nullable="false" ConcurrencyMode="Fixed"/>
+          <Property Name="DataSozdaniya" Type="DateTime" Nullable="false" Precision="0" ConcurrencyMode="Fixed"/>
+          <Property Name="DataVypolneniya" Type="DateTime" Precision="0" ConcurrencyMode="Fixed"/>
+          <Property Name="ItogovayaStoimost" Type="Decimal" Precision="10" Scale="2" Nullable="false" ConcurrencyMode="Fixed"/>
+          <NavigationProperty Name="Klienty_kp" Relationship="Self.FK_Zakazy_kp_Klienty" FromRole="Zakazy_kp" ToRole="Klienty_kp"/>
+          <NavigationProperty Name="Kurery_kp" Relationship="Self.FK_Zakazy_kp_Kurery" FromRole="Zakazy_kp" ToRole="Kurery_kp"/>
+          <NavigationProperty Name="Polzovateli_kp" Relationship="Self.FK_Zakazy_kp_Polzovateli" FromRole="Zakazy_kp" ToRole="Polzovateli_kp"/>
+          <NavigationProperty Name="Statusy_kp" Relationship="Self.FK_Zakazy_kp_Statusy" FromRole="Zakazy_kp" ToRole="Statusy_kp"/>
+          <NavigationProperty Name="Tarify_kp" Relationship="Self.FK_Zakazy_kp_Tarify" FromRole="Zakazy_kp" ToRole="Tarify_kp"/>
+        <Property Name="PlanDostavkiDo" Type="DateTime" Nullable="true" Precision="0"/></EntityType>
+        <EntityType Name="Zony_kp">
+          <Key>
+            <PropertyRef Name="id_zony"/>
+          </Key>
+          <Property Name="id_zony" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+          <Property Name="NazvanieZony" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" ConcurrencyMode="Fixed"/>
+          <NavigationProperty Name="Kurery_kp" Relationship="Self.FK_Kurery_kp_Zony" FromRole="Zony_kp" ToRole="Kurery_kp"/>
+          <NavigationProperty Name="Tarify_kp" Relationship="Self.FK_Tarify_kp_Zony" FromRole="Zony_kp" ToRole="Tarify_kp"/>
+        <Property Name="SrokDostavkiMinut" Type="Int32" Nullable="false" ConcurrencyMode="Fixed"/></EntityType>
+        <Association Name="FK_Zakazy_kp_Klienty">
+          <End Role="Klienty_kp" Type="Self.Klienty_kp" Multiplicity="1"/>
+          <End Role="Zakazy_kp" Type="Self.Zakazy_kp" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="Klienty_kp">
+              <PropertyRef Name="id_klienta"/>
+            </Principal>
+            <Dependent Role="Zakazy_kp">
+              <PropertyRef Name="id_klienta"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Kurery_kp_Zony">
+          <End Role="Zony_kp" Type="Self.Zony_kp" Multiplicity="1"/>
+          <End Role="Kurery_kp" Type="Self.Kurery_kp" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="Zony_kp">
+              <PropertyRef Name="id_zony"/>
+            </Principal>
+            <Dependent Role="Kurery_kp">
+              <PropertyRef Name="id_zony"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazy_kp_Kurery">
+          <End Role="Kurery_kp" Type="Self.Kurery_kp" Multiplicity="0..1"/>
+          <End Role="Zakazy_kp" Type="Self.Zakazy_kp" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="Kurery_kp">
+              <PropertyRef Name="id_kurera"/>
+            </Principal>
+            <Dependent Role="Zakazy_kp">
+              <PropertyRef Name="id_kurera"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Polzovateli_kp_Roli">
+          <End Role="Roli_kp" Type="Self.Roli_kp" Multiplicity="1"/>
+          <End Role="Polzovateli_kp" Type="Self.Polzovateli_kp" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="Roli_kp">
+              <PropertyRef Name="id_roli"/>
+            </Principal>
+            <Dependent Role="Polzovateli_kp">
+              <PropertyRef Name="id_roli"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazy_kp_Polzovateli">
+          <End Role="Polzovateli_kp" Type="Self.Polzovateli_kp" Multiplicity="0..1"/>
+          <End Role="Zakazy_kp" Type="Self.Zakazy_kp" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="Polzovateli_kp">
+              <PropertyRef Name="id_polzovatelya"/>
+            </Principal>
+            <Dependent Role="Zakazy_kp">
+              <PropertyRef Name="id_polzovatelya"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazy_kp_Statusy">
+          <End Role="Statusy_kp" Type="Self.Statusy_kp" Multiplicity="1"/>
+          <End Role="Zakazy_kp" Type="Self.Zakazy_kp" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="Statusy_kp">
+              <PropertyRef Name="id_statusa"/>
+            </Principal>
+            <Dependent Role="Zakazy_kp">
+              <PropertyRef Name="id_statusa"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tarify_kp_Zony">
+          <End Role="Zony_kp" Type="Self.Zony_kp" Multiplicity="1"/>
+          <End Role="Tarify_kp" Type="Self.Tarify_kp" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="Zony_kp">
+              <PropertyRef Name="id_zony"/>
+            </Principal>
+            <Dependent Role="Tarify_kp">
+              <PropertyRef Name="id_zony"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazy_kp_Tarify">
+          <End Role="Tarify_kp" Type="Self.Tarify_kp" Multiplicity="1"/>
+          <End Role="Zakazy_kp" Type="Self.Zakazy_kp" Multiplicity="*"/>
+          <ReferentialConstraint>
+            <Principal Role="Tarify_kp">
+              <PropertyRef Name="id_tarifa"/>
+            </Principal>
+            <Dependent Role="Zakazy_kp">
+              <PropertyRef Name="id_tarifa"/>
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="user61_dbEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Klienty_kp" EntityType="Self.Klienty_kp"/>
+          <EntitySet Name="Kurery_kp" EntityType="Self.Kurery_kp"/>
+          <EntitySet Name="Polzovateli_kp" EntityType="Self.Polzovateli_kp"/>
+          <EntitySet Name="Roli_kp" EntityType="Self.Roli_kp"/>
+          <EntitySet Name="Statusy_kp" EntityType="Self.Statusy_kp"/>
+          <EntitySet Name="Tarify_kp" EntityType="Self.Tarify_kp"/>
+          <EntitySet Name="Zakazy_kp" EntityType="Self.Zakazy_kp"/>
+          <EntitySet Name="Zony_kp" EntityType="Self.Zony_kp"/>
+          <AssociationSet Name="FK_Zakazy_kp_Klienty" Association="Self.FK_Zakazy_kp_Klienty">
+            <End Role="Klienty_kp" EntitySet="Klienty_kp"/>
+            <End Role="Zakazy_kp" EntitySet="Zakazy_kp"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_Kurery_kp_Zony" Association="Self.FK_Kurery_kp_Zony">
+            <End Role="Zony_kp" EntitySet="Zony_kp"/>
+            <End Role="Kurery_kp" EntitySet="Kurery_kp"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazy_kp_Kurery" Association="Self.FK_Zakazy_kp_Kurery">
+            <End Role="Kurery_kp" EntitySet="Kurery_kp"/>
+            <End Role="Zakazy_kp" EntitySet="Zakazy_kp"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_Polzovateli_kp_Roli" Association="Self.FK_Polzovateli_kp_Roli">
+            <End Role="Roli_kp" EntitySet="Roli_kp"/>
+            <End Role="Polzovateli_kp" EntitySet="Polzovateli_kp"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazy_kp_Polzovateli" Association="Self.FK_Zakazy_kp_Polzovateli">
+            <End Role="Polzovateli_kp" EntitySet="Polzovateli_kp"/>
+            <End Role="Zakazy_kp" EntitySet="Zakazy_kp"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazy_kp_Statusy" Association="Self.FK_Zakazy_kp_Statusy">
+            <End Role="Statusy_kp" EntitySet="Statusy_kp"/>
+            <End Role="Zakazy_kp" EntitySet="Zakazy_kp"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_Tarify_kp_Zony" Association="Self.FK_Tarify_kp_Zony">
+            <End Role="Zony_kp" EntitySet="Zony_kp"/>
+            <End Role="Tarify_kp" EntitySet="Tarify_kp"/>
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazy_kp_Tarify" Association="Self.FK_Zakazy_kp_Tarify">
+            <End Role="Tarify_kp" EntitySet="Tarify_kp"/>
+            <End Role="Zakazy_kp" EntitySet="Zakazy_kp"/>
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs" Space="C-S">
+        <EntityContainerMapping StorageEntityContainer="Хранилище user61_dbModelContainer" CdmEntityContainer="user61_dbEntities">
+          <EntitySetMapping Name="Klienty_kp">
+            <EntityTypeMapping TypeName="user61_dbModel.Klienty_kp">
+              <MappingFragment StoreEntitySet="Klienty_kp">
+                <ScalarProperty Name="id_klienta" ColumnName="id_klienta"/>
+                <ScalarProperty Name="FIO" ColumnName="FIO"/>
+                <ScalarProperty Name="Telefon" ColumnName="Telefon"/>
+                <ScalarProperty Name="Adres" ColumnName="Adres"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Kurery_kp">
+            <EntityTypeMapping TypeName="user61_dbModel.Kurery_kp">
+              <MappingFragment StoreEntitySet="Kurery_kp">
+                <ScalarProperty Name="id_kurera" ColumnName="id_kurera"/>
+                <ScalarProperty Name="FIO" ColumnName="FIO"/>
+                <ScalarProperty Name="Telefon" ColumnName="Telefon"/>
+                <ScalarProperty Name="Transport" ColumnName="Transport"/>
+                <ScalarProperty Name="id_zony" ColumnName="id_zony"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Polzovateli_kp">
+            <EntityTypeMapping TypeName="user61_dbModel.Polzovateli_kp">
+              <MappingFragment StoreEntitySet="Polzovateli_kp">
+                <ScalarProperty Name="id_polzovatelya" ColumnName="id_polzovatelya"/>
+                <ScalarProperty Name="Login" ColumnName="Login"/>
+                <ScalarProperty Name="KheshParolya" ColumnName="KheshParolya"/>
+                <ScalarProperty Name="id_roli" ColumnName="id_roli"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Roli_kp">
+            <EntityTypeMapping TypeName="user61_dbModel.Roli_kp">
+              <MappingFragment StoreEntitySet="Roli_kp">
+                <ScalarProperty Name="id_roli" ColumnName="id_roli"/>
+                <ScalarProperty Name="NazvanieRoli" ColumnName="NazvanieRoli"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Statusy_kp">
+            <EntityTypeMapping TypeName="user61_dbModel.Statusy_kp">
+              <MappingFragment StoreEntitySet="Statusy_kp">
+                <ScalarProperty Name="id_statusa" ColumnName="id_statusa"/>
+                <ScalarProperty Name="NazvanieStatusa" ColumnName="NazvanieStatusa"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tarify_kp">
+            <EntityTypeMapping TypeName="user61_dbModel.Tarify_kp">
+              <MappingFragment StoreEntitySet="Tarify_kp">
+                <ScalarProperty Name="id_tarifa" ColumnName="id_tarifa"/>
+                <ScalarProperty Name="id_zony" ColumnName="id_zony"/>
+                <ScalarProperty Name="VesOt" ColumnName="VesOt"/>
+                <ScalarProperty Name="VesDo" ColumnName="VesDo"/>
+                <ScalarProperty Name="Stoimost" ColumnName="Stoimost"/>
+                <ScalarProperty Name="Aktiven" ColumnName="Aktiven"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Zakazy_kp">
+            <EntityTypeMapping TypeName="user61_dbModel.Zakazy_kp">
+              <MappingFragment StoreEntitySet="Zakazy_kp">
+                <ScalarProperty Name="id_zakaza" ColumnName="id_zakaza"/>
+                <ScalarProperty Name="id_klienta" ColumnName="id_klienta"/>
+                <ScalarProperty Name="id_kurera" ColumnName="id_kurera"/>
+                <ScalarProperty Name="id_tarifa" ColumnName="id_tarifa"/>
+                <ScalarProperty Name="id_statusa" ColumnName="id_statusa"/>
+                <ScalarProperty Name="id_polzovatelya" ColumnName="id_polzovatelya"/>
+                <ScalarProperty Name="AdresOtpravitelya" ColumnName="AdresOtpravitelya"/>
+                <ScalarProperty Name="AdresPoluchatelya" ColumnName="AdresPoluchatelya"/>
+                <ScalarProperty Name="Ves" ColumnName="Ves"/>
+                <ScalarProperty Name="DataSozdaniya" ColumnName="DataSozdaniya"/>
+                <ScalarProperty Name="DataVypolneniya" ColumnName="DataVypolneniya"/>
+                <ScalarProperty Name="ItogovayaStoimost" ColumnName="ItogovayaStoimost"/>
+              <ScalarProperty Name="PlanDostavkiDo" ColumnName="PlanDostavkiDo"/></MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Zony_kp">
+            <EntityTypeMapping TypeName="user61_dbModel.Zony_kp">
+              <MappingFragment StoreEntitySet="Zony_kp">
+                <ScalarProperty Name="id_zony" ColumnName="id_zony"/>
+                <ScalarProperty Name="NazvanieZony" ColumnName="NazvanieZony"/>
+              <ScalarProperty Name="SrokDostavkiMinut" ColumnName="SrokDostavkiMinut"/></MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly"/>
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true"/>
+        <DesignerProperty Name="EnablePluralization" Value="false"/>
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true"/>
+        <DesignerProperty Name="UseLegacyProvider" Value="false"/>
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет"/>
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams/>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,33 @@
+@server = http://localhost:5085
+@login = d1
+@parol = ВСТАВЬТЕ_ПАРОЛЬ
+@token = ВСТАВЬТЕ_ТОКЕН
+
+### Вход
+POST {{server}}/api/vhod
+Content-Type: application/json
+
+{"login":"{{login}}","parol":"{{parol}}"}
+
+### Зоны
+GET {{server}}/api/zony
+Authorization: Bearer {{token}}
+
+### Активные тарифы
+GET {{server}}/api/tarify
+Authorization: Bearer {{token}}
+
+### Курьеры
+GET {{server}}/api/kurery?idZony=1
+Authorization: Bearer {{token}}
+
+### Статус
+GET {{server}}/api/zakazy/4/status
+Authorization: Bearer {{token}}
+
+### Создание заказа
+POST {{server}}/api/zakazy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"idKlienta":1,"idZony":1,"adresOtpravitelya":"Ярославль, ул. Свободы, 10","adresPoluchatelya":"Ярославль, ул. Победы, 15","ves":2.5}
